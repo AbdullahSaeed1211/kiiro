@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kiiro — withkiiro.com
 
-## Getting Started
+Conversion-first web studio site. Next.js (App Router) port of the **Kiiro Design
+System** (claude.ai/design project `caf8d688`), kept 1:1 with the original
+neoclassical art direction.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router — every route prerenders to static)
+- **React 19**
+- **next/font/google** — Anton, Boldonse, Inter Tight (self-hosted, no external requests)
+- No other runtime dependencies. Styling is inline styles per the source design +
+  a small shared CSS layer (`app/globals.css`, `app/tokens.css`).
+
+## Routes
+
+| Path | Page |
+|---|---|
+| `/` | Home / landing |
+| `/services` | Services overview + 6 detail views |
+| `/work` | Work index + in-page case studies |
+| `/blog` | Journal + in-page articles |
+| `/about` | Studio / about |
+| `/pricing` | Pricing + comparison + FAQ accordion |
+| `/contact` | Contact + live Cal.com embed |
+| `/thank-you` | Form success |
+| `*` (not found) | 404 |
+
+## Project layout
+
+```
+app/
+  layout.js            root layout, fonts, base metadata
+  fonts.js             next/font/google definitions
+  globals.css          neoclassical page CSS (union of every page's <style>) + accordion
+  tokens.css           design tokens (colors, radius, motion, gold scrollbar/focus)
+  page.js              per-route server wrapper (exports metadata)
+  <route>/page.js      "
+  _pages/*.js          the actual page components ("use client", inline-styled)
+  _ds/Accordion.js     shared design-system component (used by /pricing)
+  not-found.js         404 (scoped CSS in not-found.css)
+  thank-you/page.js    thank-you (scoped CSS in thank-you.css)
+public/imagery/        all imagery (neo-*, work-*, blog-*, project-*)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Each page in `app/_pages/` is a self-contained client component that renders its
+own nav, sections, and footer with inline styles — mirroring the source templates
+exactly. Server `page.js` wrappers exist only to attach per-page SEO metadata.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Develop
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # production build (all routes static)
+pnpm start    # serve the production build
+```
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
+- **Cal.com** on `/contact` loads live from cal.com; the component shows a
+  "Book a call" fallback button if it can't load.
+- To wire the contact / audit forms to your inbox, point their `onSubmit` at an
+  endpoint (e.g. Formspree) and redirect to `/thank-you`.
+- Fonts are self-hosted via `next/font` — the `Boldonse` build warning ("skipping
+  fallback font") is cosmetic; the font loads normally.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© 2026 withkiiro.com

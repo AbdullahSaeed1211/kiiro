@@ -1,0 +1,78 @@
+/* Kiiro design tokens — pulled from the Kiiro Design System project (tokens/*.css).
+   Used by the shared components (Accordion) and the gold scrollbar / focus ring. */
+
+:root {
+  /* ---- Base palette ---- */
+  --kiiro-charcoal-black: #000000;
+  --kiiro-deep-gray: #121212;
+  --kiiro-off-white: #F5F6FA;
+  --kiiro-gold: #FFD700;
+  --kiiro-yellow: #FFEC00;
+
+  --kiiro-black-50: #F4F4F4;
+  --kiiro-black-100: #D7D7D7;
+  --kiiro-black-200: #B9B9B9;
+  --kiiro-black-300: #9C9C9C;
+  --kiiro-black-400: #7F7F7F;
+  --kiiro-black-500: #626262;
+  --kiiro-black-600: #4F4F4F;
+  --kiiro-black-700: #3C3C3C;
+  --kiiro-black-800: #292929;
+  --kiiro-black-900: #171717;
+  --kiiro-black-950: #0A0A0A;
+
+  --kiiro-red-500: #E5484D;
+
+  /* ---- Semantic aliases ---- */
+  --bg-page: var(--kiiro-charcoal-black);
+  --bg-surface: var(--kiiro-deep-gray);
+  --bg-surface-hover: var(--kiiro-black-800);
+  --bg-input: rgba(0, 0, 0, 0.5);
+
+  --text-primary: var(--kiiro-off-white);
+  --text-secondary: var(--kiiro-black-100);
+  --text-muted: var(--kiiro-black-400);
+  --text-on-accent: var(--kiiro-charcoal-black);
+
+  --border-default: var(--kiiro-black-700);
+  --border-subtle: rgba(245, 246, 250, 0.1);
+  --border-hover: rgba(245, 246, 250, 0.2);
+
+  --accent-cta: var(--kiiro-gold);
+  --accent-indicator: var(--kiiro-yellow);
+  --focus-ring: var(--kiiro-gold);
+  --destructive: var(--kiiro-red-500);
+
+  /* ---- Spacing & radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ---- Type scale (fonts mapped to the neoclassical stack below) ---- */
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.75rem;
+  --leading-body: 1.7;
+
+  /* ---- Motion / shadow ---- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glow-gold: 0 0 40px rgba(255, 236, 0, 0.35);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+}
+
+/* Signature gold-tinted scrollbar + focus ring (tokens/effects.css) */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: rgba(18, 18, 18, 0.7); }
+::-webkit-scrollbar-thumb { background: rgba(255, 236, 0, 0.4); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 236, 0, 0.6); }
+* { scrollbar-width: thin; scrollbar-color: rgba(255, 236, 0, 0.4) rgba(18, 18, 18, 0.7); }
+*:focus { outline: none; }
+*:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
