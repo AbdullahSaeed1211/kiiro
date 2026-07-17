@@ -330,7 +330,7 @@ function Work() {
             <Reveal key={i} delay={i * 0.08}>
               <a href={SITE.Work} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
                 <div className="neo-work-card" style={{ borderRadius: 20, overflow: "hidden", border: "1px solid #262626", background: "#111", transition: "transform .3s, border-color .3s" }}>
-                  <div className="neo-halftone" style={{ position: "relative", aspectRatio: "4/5", overflow: "hidden" }}>
+                  <div className="neo-halftone" style={{ position: "relative", aspectRatio: "4/3", overflow: "hidden" }}>
                     <img src={w.img} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     <img src={w.screenshot} alt={w.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none", transform: "scale(1.3)" }} />
                     <span style={{ position: "absolute", top: 14, left: 14, background: NYEL, color: INK, fontSize: 12, fontWeight: 700, padding: "5px 12px", borderRadius: 999, textTransform: "uppercase", letterSpacing: ".08em", zIndex: 10 }}>{w.tag}</span>
