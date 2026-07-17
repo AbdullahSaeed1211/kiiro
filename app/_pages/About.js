@@ -98,7 +98,7 @@ function About() {
       <Nav />
       {/* hero */}
       <section className="neo-halftone neo-grain" style={{ position: "relative", minHeight: "72vh", display: "flex", alignItems: "flex-end", overflow: "hidden" }}>
-        <img src={A("neo-figure-hill.png")} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <img src={A("neo-figure-hill.webp")} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.25) 40%, rgba(0,0,0,.95))" }} />
         <div style={{ position: "relative", zIndex: 3, maxWidth: 1100, margin: "0 auto", padding: "0 24px 56px", width: "100%" }}>
           <Reveal>
@@ -161,7 +161,7 @@ function About() {
 
       {/* guarantee band */}
       <section className="neo-halftone neo-grain" style={{ position: "relative", overflow: "hidden", textAlign: "center" }}>
-        <img src={A("neo-golden-dune.png")} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <img src={A("neo-golden-dune.webp")} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,.62)" }} />
         <Reveal style={{ position: "relative", zIndex: 3, maxWidth: 820, margin: "0 auto", padding: "clamp(64px,9vw,120px) 24px" }}>
           <div style={{ fontWeight: 700, fontSize: 12, textTransform: "uppercase", letterSpacing: ".28em", color: NYEL, marginBottom: 18 }}>The guarantee</div>

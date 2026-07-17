@@ -8,15 +8,24 @@ const PAPER = "#F3EFE6", INK = "#0A0A0A", NYEL = "#FFE500";
 const DISPLAY = "var(--neo-display)";
 const COND = "var(--neo-cond)";
 const IMG = {
-  field: "/imagery/neo-classical-field.png",
-  dune: "/imagery/neo-golden-dune.png",
-  hand: "/imagery/neo-hand-light.png",
-  ruins: "/imagery/neo-ruins-launch.png",
-  villa: "/imagery/neo-villa.png",
-  bridge: "/imagery/neo-bridge.png",
-  coast: "/imagery/neo-coast.png",
-  figure: "/imagery/neo-figure-hill.png",
-  night: "/imagery/neo-night-dune.png",
+  field: "/imagery/neo-classical-field.webp",
+  dune: "/imagery/neo-golden-dune.webp",
+  hand: "/imagery/neo-hand-light.webp",
+  ruins: "/imagery/neo-ruins-launch.webp",
+  villa: "/imagery/neo-villa.webp",
+  bridge: "/imagery/neo-bridge.webp",
+  coast: "/imagery/neo-coast.webp",
+  figure: "/imagery/neo-figure-hill.webp",
+  night: "/imagery/neo-night-dune.webp",
+  lotus: "/imagery/project-lotus.webp",
+  simply: "/imagery/project-simply.webp",
+  sproutly: "/imagery/project-sproutly.webp",
+  midori: "/imagery/project-midori.webp",
+  academy: "/imagery/project-guidance.webp",
+  scale: "/imagery/project-mittal.webp",
+  philosopher: "/imagery/project-care4brain.webp",
+  theater: "/imagery/project-dubbby.webp",
+  scribe: "/imagery/project-blog-squirrel.webp",
 };
 
 // Real Cal.com booking link.
@@ -293,9 +302,15 @@ function Proof() {
 
 /* ---------- work gallery ---------- */
 const WORK = [
-  { img: IMG.villa, name: "Lotus Pro Services", cat: "Professional services", tag: "+42% leads" },
-  { img: IMG.bridge, name: "Simply Mortgage", cat: "Financial services", tag: "+38% enquiries" },
-  { img: IMG.coast, name: "Sproutly", cat: "Online course", tag: "92% mobile conv." },
+  { img: IMG.lotus, name: "Lotus Pro Services", cat: "Professional services", tag: "+42% leads" },
+  { img: IMG.simply, name: "Simply Mortgage", cat: "Financial services", tag: "+38% enquiries" },
+  { img: IMG.sproutly, name: "Sproutly", cat: "Online course", tag: "92% mobile conv." },
+  { img: IMG.midori, name: "Midori Agency", cat: "Design & development", tag: "95+ PageSpeed" },
+  { img: IMG.academy, name: "Guidance Welfare Foundation", cat: "EdTech platform", tag: "100+ active learners" },
+  { img: IMG.scale, name: "Nishoo Mittal", cat: "Financial services", tag: "MDRT Galaxy Member" },
+  { img: IMG.philosopher, name: "Care4Brain", cat: "Medical platform", tag: "+67% completions" },
+  { img: IMG.theater, name: "Dubbby", cat: "SaaS Platform", tag: "+54% trial signups" },
+  { img: IMG.scribe, name: "BlogSquirrel", cat: "SaaS Platform", tag: "+40% retention" },
 ];
 function Work() {
   return (

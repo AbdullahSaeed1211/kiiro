@@ -10,7 +10,7 @@ export default function ThankYou() {
     <div className="kty">
       <div className="logo">KIIRO<span className="y">.</span></div>
       <section className="hero neo-halftone neo-grain">
-        <img className="bg" src="/imagery/neo-thankyou.png" alt="" />
+        <img className="bg" src="/imagery/neo-thankyou.webp" alt="" />
         <div className="veil" />
         <div className="inner">
           <div className="check">✓</div>

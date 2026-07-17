@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <div className="k404">
       <div className="wrap neo-halftone neo-grain">
-        <img className="bg" src="/imagery/neo-ruins-launch.png" alt="" />
+        <img className="bg" src="/imagery/neo-ruins-launch.webp" alt="" />
         <div className="veil" />
         <div className="logo">KIIRO<span className="y">.</span></div>
         <div className="inner">

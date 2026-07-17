@@ -36,7 +36,7 @@ function Reveal({ children, delay = 0, y = 26, style = {} }) {
 /* ---------- content ---------- */
 const SERVICES = [
   {
-    id: "websites", n: "Conversion Websites", cover: A("neo-classical-field.png"),
+    id: "websites", n: "Conversion Websites", cover: A("neo-classical-field.webp"),
     tag: "From $900", lead: "Custom-designed, lightning-fast websites engineered to turn visitors into customers. Our core craft.",
     intro: "A website is not a brochure — it is your hardest-working salesperson. We design and build sites backwards from the single action that matters to your business, so every section earns its place by moving people to act.",
     deliver: ["Custom conversion-first design", "Fast, hand-built, SEO-ready code", "Persuasive copy for every section", "Mobile-first, sub-2s load", "Analytics & lead tracking", "30-day post-launch support"],
@@ -44,7 +44,7 @@ const SERVICES = [
     price: "$900 – $3,500", priceNote: "one-time, by scope",
   },
   {
-    id: "brand", n: "Brand Identity", cover: A("neo-hand-light.png"),
+    id: "brand", n: "Brand Identity", cover: A("neo-hand-light.webp"),
     tag: "From $700", lead: "Logo, palette, type and guidelines that make you look like the category leader.",
     intro: "Buyers decide whether to take you seriously in the first two seconds. A coherent brand signals you'll be just as considered with their money. We build a small, disciplined system you can apply everywhere.",
     deliver: ["Logo & wordmark", "Color palette & type system", "Brand guidelines document", "Social & profile assets", "Business card / signature", "Editable source files"],
@@ -52,7 +52,7 @@ const SERVICES = [
     price: "$700 – $1,800", priceNote: "one-time",
   },
   {
-    id: "google-ads", n: "Google Ads Management", cover: A("neo-bridge.png"),
+    id: "google-ads", n: "Google Ads Management", cover: A("neo-bridge.webp"),
     tag: "From $400/mo", lead: "Campaigns pointed at a page that actually closes — so ad spend pays back.",
     intro: "Ad platforms are excellent at getting the right person to click. What happens next is on your page. We build the campaign and the landing experience together, so budget turns into booked calls, not bounces.",
     deliver: ["Account & conversion setup", "Keyword & audience research", "Ad copy & creative", "Landing page alignment", "Weekly optimization", "Transparent reporting"],
@@ -60,7 +60,7 @@ const SERVICES = [
     price: "$400 / mo", priceNote: "+ ad spend",
   },
   {
-    id: "social", n: "Social Media Marketing", cover: A("neo-golden-dune.png"),
+    id: "social", n: "Social Media Marketing", cover: A("neo-golden-dune.webp"),
     tag: "From $500/mo", lead: "Content and management that keeps you top-of-mind and on-brand.",
     intro: "Consistency reads as competence. We keep your channels active with content that sounds like you and points back to the thing that makes you money.",
     deliver: ["Content calendar", "Post design & copy", "Scheduling & publishing", "Community management", "Monthly performance review", "On-brand templates"],
@@ -68,7 +68,7 @@ const SERVICES = [
     price: "$500 / mo", priceNote: "flexible, cancel anytime",
   },
   {
-    id: "business-setup", n: "Business Setup", cover: A("neo-villa.png"),
+    id: "business-setup", n: "Business Setup", cover: A("neo-villa.webp"),
     tag: "From $300", lead: "Google Workspace, domain, business email and profile — done for you.",
     intro: "The unglamorous foundations that make you look established. We handle the setup so you can get to work with a professional email, a claimed profile, and tools that just work.",
     deliver: ["Domain registration & DNS", "Google Workspace setup", "Professional email accounts", "Google Business Profile", "Basic SEO groundwork", "Handover & training"],
@@ -76,7 +76,7 @@ const SERVICES = [
     price: "$300 – $600", priceNote: "one-time setup",
   },
   {
-    id: "quick-commerce", n: "Quick-Commerce Stores", cover: A("neo-coast.png"),
+    id: "quick-commerce", n: "Quick-Commerce Stores", cover: A("neo-coast.webp"),
     tag: "From $1,200", lead: "Shopify & quick-commerce storefronts ready to take orders on day one.",
     intro: "A store is a website with a cash register. We build fast, mobile-first storefronts with a checkout that gets out of the way — so the sale actually completes.",
     deliver: ["Store design & build", "Product & catalog setup", "Payments & checkout", "Fast mobile experience", "Order & inventory basics", "Launch support"],

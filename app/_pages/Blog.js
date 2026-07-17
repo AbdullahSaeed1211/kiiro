@@ -40,7 +40,7 @@ const POSTS = [
     cat: "Conversion",
     title: "Your website is a brochure. Make it a salesperson.",
     dek: "The single mental shift that separates sites that look good from sites that print money.",
-    img: A("blog-column-garden.png"), read: "6 min", date: "Jun 28, 2026", featured: true,
+    img: A("blog-column-garden.webp"), read: "6 min", date: "Jun 28, 2026", featured: true,
     body: [
       { t: "p", c: "Most business owners judge a website by how it looks. That's the wrong scoreboard. A website has exactly one job: to turn a stranger's attention into a customer's decision. Everything else is decoration." },
       { t: "h2", c: "Pretty is not the same as persuasive" },
@@ -58,7 +58,7 @@ const POSTS = [
     cat: "Business",
     title: "Why we charge once, not monthly.",
     dek: "Owning your website beats renting it. Here's the math and the philosophy.",
-    img: A("blog-cablecar.png"), read: "5 min", date: "Jun 20, 2026",
+    img: A("blog-cablecar.webp"), read: "5 min", date: "Jun 20, 2026",
     body: [
       { t: "p", c: "The industry loves recurring revenue. We don't think you should pay a monthly ransom to keep the website you already bought. You pay once, you own it — code, content, everything." },
       { t: "h2", c: "What a retainer really buys" },
@@ -72,7 +72,7 @@ const POSTS = [
     cat: "Performance",
     title: "Speed is a feature your customers can feel.",
     dek: "Every 100ms of load time is a slice of revenue. Here's how we keep sites under two seconds.",
-    img: A("blog-lake-valley.png"), read: "4 min", date: "Jun 12, 2026",
+    img: A("blog-lake-valley.webp"), read: "4 min", date: "Jun 12, 2026",
     body: [
       { t: "p", c: "A slow site doesn't feel slow to you — you built it, you're patient. It feels slow to the stranger deciding whether you're worth their time. They leave before your hero even finishes loading." },
       { t: "h2", c: "The cheap wins" },
@@ -85,7 +85,7 @@ const POSTS = [
     cat: "Brand",
     title: "Look like the category leader before you are one.",
     dek: "Brand isn't a logo. It's the confidence a visitor feels in the first two seconds.",
-    img: A("blog-redwoods.png"), read: "5 min", date: "Jun 4, 2026",
+    img: A("blog-redwoods.webp"), read: "5 min", date: "Jun 4, 2026",
     body: [
       { t: "p", c: "Buyers decide whether to take you seriously long before they read your copy. A coherent brand — type, color, spacing, tone — signals that you'll be just as considered with their money." },
       { t: "quote", c: "Consistency reads as competence." },
@@ -97,7 +97,7 @@ const POSTS = [
     cat: "Growth",
     title: "Stop running ads to a page that can't close.",
     dek: "The fastest way to waste ad budget is a great campaign pointed at a weak landing page.",
-    img: A("blog-hills-poppies.png"), read: "4 min", date: "May 27, 2026",
+    img: A("blog-hills-poppies.webp"), read: "4 min", date: "May 27, 2026",
     body: [
       { t: "p", c: "Ad platforms are very good at getting the right person to click. What happens after the click is entirely on your page — and that's where most budgets quietly die." },
       { t: "h2", c: "Match the message" },
@@ -109,7 +109,7 @@ const POSTS = [
     cat: "Process",
     title: "How we launch a real site in 7–14 days.",
     dek: "Speed isn't cutting corners. It's cutting the waiting.",
-    img: A("neo-figure-hill.png"), read: "6 min", date: "May 18, 2026",
+    img: A("neo-figure-hill.webp"), read: "6 min", date: "May 18, 2026",
     body: [
       { t: "p", c: "Agencies take months because of layers — account managers, hand-offs, approval queues. Remove the layers and the work itself doesn't take that long." },
       { t: "h2", c: "Progress you can see daily" },

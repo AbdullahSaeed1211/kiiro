@@ -118,7 +118,7 @@ function Contact() {
       <Nav />
       {/* hero + form */}
       <section className="neo-halftone neo-grain" style={{ position: "relative", overflow: "hidden" }}>
-        <img src={A("neo-hand-light.png")} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: .5 }} />
+        <img src={A("neo-hand-light.webp")} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: .5 }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.72))" }} />
         <div className="neo-2" style={{ position: "relative", zIndex: 3, maxWidth: 1100, margin: "0 auto", padding: "clamp(60px,8vw,110px) 24px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 52, alignItems: "center" }}>
           <Reveal>

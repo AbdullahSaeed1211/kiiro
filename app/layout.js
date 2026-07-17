@@ -12,7 +12,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Kiiro",
-    images: ["/imagery/neo-classical-field.png"],
+    images: ["/imagery/neo-classical-field.webp"],
   },
 };
 
