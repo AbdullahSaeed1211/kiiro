@@ -50,7 +50,8 @@ const PROJECTS = [
     cat: "Professional services",
     year: "2026",
     tag: "+42% leads",
-    cover: A("project-lotus.webp"),
+    cover: A("neo-villa.webp"),
+    screenshot: "/projects/overlay-lotus.webp",
     summary: "A trust-first rebuild that turned a quiet brochure site into the firm's top source of qualified enquiries.",
     services: ["Conversion Website", "Brand Identity", "Copywriting"],
     scope: "8-page site · 12 days",
@@ -72,7 +73,8 @@ const PROJECTS = [
     cat: "Financial services",
     year: "2026",
     tag: "+38% enquiries",
-    cover: A("project-simply.webp"),
+    cover: A("neo-bridge.webp"),
+    screenshot: "/projects/overlay-simply.webp",
     summary: "A lead-generation site for a mortgage advisor, engineered around one action: book a rate review.",
     services: ["Conversion Website", "Google Ads", "Analytics"],
     scope: "6-page site · 10 days",
@@ -94,7 +96,8 @@ const PROJECTS = [
     cat: "Online course",
     year: "2026",
     tag: "92% mobile conv.",
-    cover: A("project-sproutly.webp"),
+    cover: A("neo-coast.webp"),
+    screenshot: "/projects/overlay-sproutly.webp",
     summary: "A mobile-first course platform that converts social followers into paying students on their phones.",
     services: ["Conversion Website", "Brand Identity", "Quick-Commerce"],
     scope: "Course hub · 14 days",
@@ -116,7 +119,8 @@ const PROJECTS = [
     cat: "Design & development",
     year: "2026",
     tag: "95+ PageSpeed",
-    cover: A("project-midori.webp"),
+    cover: A("neo-golden-dune.webp"),
+    screenshot: "/projects/overlay-midori.webp",
     summary: "Our own website showcasing our design and development expertise. Built with Next.js, TypeScript, and Tailwind CSS, featuring interactive elements and optimized performance.",
     services: ["Web Design", "Next.js Development", "Brand Evolution"],
     scope: "Agency platform · 14 days",
@@ -138,7 +142,8 @@ const PROJECTS = [
     cat: "EdTech platform",
     year: "2026",
     tag: "100+ active learners",
-    cover: A("project-guidance.webp"),
+    cover: A("blog-column-garden.webp"),
+    screenshot: "/projects/overlay-guidancewelfare.webp",
     summary: "A comprehensive Islamic Educational Platform built as a full-stack Learning Management System serving over 100 active learners with enterprise-grade architecture.",
     services: ["Web Design", "LMS Development", "Enterprise Architecture"],
     scope: "Full-stack platform · 14 days",
@@ -160,7 +165,8 @@ const PROJECTS = [
     cat: "Financial services",
     year: "2026",
     tag: "MDRT Galaxy Member",
-    cover: A("project-mittal.webp"),
+    cover: A("neo-classical-field.webp"),
+    screenshot: "/projects/overlay-mittal.webp",
     summary: "Comprehensive financial planning website for MDRT Galaxy Club member Nishoo Mittal, featuring interactive calculators and trust-building design.",
     services: ["Web Design", "Interactive Calculators", "Copywriting"],
     scope: "Calculators & site · 10 days",
@@ -182,7 +188,8 @@ const PROJECTS = [
     cat: "Medical platform",
     year: "2026",
     tag: "+67% completions",
-    cover: A("project-care4brain.webp"),
+    cover: A("neo-night-dune.webp"),
+    screenshot: "/projects/overlay-care4brain.webp",
     summary: "Professional learning platform redesign that improved course completion rates and subscription renewals through personalized paths and mobile optimization.",
     services: ["Learning Experience", "Mobile Optimization", "User Journey"],
     scope: "Mobile-first platform · 12 days",
@@ -204,7 +211,8 @@ const PROJECTS = [
     cat: "SaaS Platform",
     year: "2026",
     tag: "+54% trial signups",
-    cover: A("project-dubbby.webp"),
+    cover: A("blog-redwoods.webp"),
+    screenshot: "/projects/overlay-dubbby.webp",
     summary: "AI content creation platform trial conversion landing page, featuring benefit-focused design showcasing voice translation technology.",
     services: ["Conversion Landing Page", "UI Design", "Trial Optimization"],
     scope: "Single-page funnel · 7 days",
@@ -226,7 +234,8 @@ const PROJECTS = [
     cat: "SaaS Platform",
     year: "2026",
     tag: "+40% retention",
-    cover: A("project-blog-squirrel.webp"),
+    cover: A("blog-lake-valley.webp"),
+    screenshot: "/projects/overlay-blogport.webp",
     summary: "Content management dashboard and editor redesign, creating an intuitive writing space with inline analytics and streamlined posting.",
     services: ["Dashboard Design", "Analytics UI", "Rich Text Editor"],
     scope: "Platform overhaul · 14 days",
@@ -299,8 +308,9 @@ function ProjectCard({ p, onOpen, big }) {
       style={{ textDecoration: "none", color: "inherit", display: "block", height: "100%" }}>
       <div style={{ borderRadius: 20, overflow: "hidden", border: "1px solid #262626", background: "#111", height: "100%", transition: "transform .3s, border-color .3s", transform: h ? "translateY(-5px)" : "none", borderColor: h ? "rgba(255,229,0,.5)" : "#262626" }}>
         <div className="neo-halftone" style={{ position: "relative", aspectRatio: big ? "16/9" : "4/3", overflow: "hidden" }}>
-          <img src={p.cover} alt={p.name} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform .5s", transform: h ? "scale(1.04)" : "none" }} />
-          <span style={{ position: "absolute", top: 14, left: 14, background: NYEL, color: INK, fontSize: 12, fontWeight: 700, padding: "5px 12px", borderRadius: 999, textTransform: "uppercase", letterSpacing: ".08em" }}>{p.tag}</span>
+          <img src={p.cover} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform .5s", transform: h ? "scale(1.04)" : "none" }} />
+          <img src={p.screenshot} alt={p.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none", transition: "transform .5s", transform: h ? "scale(1.04)" : "none" }} />
+          <span style={{ position: "absolute", top: 14, left: 14, background: NYEL, color: INK, fontSize: 12, fontWeight: 700, padding: "5px 12px", borderRadius: 999, textTransform: "uppercase", letterSpacing: ".08em", zIndex: 10 }}>{p.tag}</span>
         </div>
         <div style={{ padding: big ? "26px 28px 30px" : "20px 20px 24px" }}>
           <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".14em", color: "rgba(255,255,255,.45)" }}>{p.cat} &middot; {p.year}</div>
@@ -447,8 +457,9 @@ function CaseStudy({ p, onHome, onOpen }) {
           <a href={"#" + next.id} onClick={(e) => { e.preventDefault(); onOpen(next); }} style={{ textDecoration: "none", color: "inherit" }}>
             <div className="neo-halftone neo-nextcard" style={{ position: "relative", borderRadius: 20, overflow: "hidden", minHeight: 240, display: "flex", alignItems: "flex-end", border: "1px solid #262626" }}>
               <img src={next.cover} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.85))" }} />
-              <div style={{ position: "relative", padding: "clamp(24px,4vw,40px)" }}>
+              <img src={next.screenshot} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }} />
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.85))", zIndex: 5 }} />
+              <div style={{ position: "relative", padding: "clamp(24px,4vw,40px)", zIndex: 10 }}>
                 <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".14em", color: "rgba(255,255,255,.6)" }}>{next.cat}</div>
                 <div style={{ fontFamily: COND, fontWeight: 400, textTransform: "uppercase", fontSize: "clamp(1.8rem,4vw,3rem)", lineHeight: 0.95, marginTop: 8 }}>{next.name} <span style={{ color: NYEL }}>&rarr;</span></div>
               </div>

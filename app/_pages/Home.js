@@ -17,15 +17,15 @@ const IMG = {
   coast: "/imagery/neo-coast.webp",
   figure: "/imagery/neo-figure-hill.webp",
   night: "/imagery/neo-night-dune.webp",
-  lotus: "/imagery/project-lotus.webp",
-  simply: "/imagery/project-simply.webp",
-  sproutly: "/imagery/project-sproutly.webp",
-  midori: "/imagery/project-midori.webp",
-  academy: "/imagery/project-guidance.webp",
-  scale: "/imagery/project-mittal.webp",
-  philosopher: "/imagery/project-care4brain.webp",
-  theater: "/imagery/project-dubbby.webp",
-  scribe: "/imagery/project-blog-squirrel.webp",
+  lotus: "/imagery/neo-villa.webp",
+  simply: "/imagery/neo-bridge.webp",
+  sproutly: "/imagery/neo-coast.webp",
+  midori: "/imagery/neo-golden-dune.webp",
+  academy: "/imagery/blog-column-garden.webp",
+  scale: "/imagery/neo-classical-field.webp",
+  philosopher: "/imagery/neo-night-dune.webp",
+  theater: "/imagery/blog-redwoods.webp",
+  scribe: "/imagery/blog-lake-valley.webp",
 };
 
 // Real Cal.com booking link.
@@ -302,15 +302,15 @@ function Proof() {
 
 /* ---------- work gallery ---------- */
 const WORK = [
-  { img: IMG.lotus, name: "Lotus Pro Services", cat: "Professional services", tag: "+42% leads" },
-  { img: IMG.simply, name: "Simply Mortgage", cat: "Financial services", tag: "+38% enquiries" },
-  { img: IMG.sproutly, name: "Sproutly", cat: "Online course", tag: "92% mobile conv." },
-  { img: IMG.midori, name: "Midori Agency", cat: "Design & development", tag: "95+ PageSpeed" },
-  { img: IMG.academy, name: "Guidance Welfare Foundation", cat: "EdTech platform", tag: "100+ active learners" },
-  { img: IMG.scale, name: "Nishoo Mittal", cat: "Financial services", tag: "MDRT Galaxy Member" },
-  { img: IMG.philosopher, name: "Care4Brain", cat: "Medical platform", tag: "+67% completions" },
-  { img: IMG.theater, name: "Dubbby", cat: "SaaS Platform", tag: "+54% trial signups" },
-  { img: IMG.scribe, name: "BlogSquirrel", cat: "SaaS Platform", tag: "+40% retention" },
+  { img: IMG.lotus, screenshot: "/projects/overlay-lotus.webp", name: "Lotus Pro Services", cat: "Professional services", tag: "+42% leads" },
+  { img: IMG.simply, screenshot: "/projects/overlay-simply.webp", name: "Simply Mortgage", cat: "Financial services", tag: "+38% enquiries" },
+  { img: IMG.sproutly, screenshot: "/projects/overlay-sproutly.webp", name: "Sproutly", cat: "Online course", tag: "92% mobile conv." },
+  { img: IMG.midori, screenshot: "/projects/overlay-midori.webp", name: "Midori Agency", cat: "Design & development", tag: "95+ PageSpeed" },
+  { img: IMG.academy, screenshot: "/projects/overlay-guidancewelfare.webp", name: "Guidance Welfare Foundation", cat: "EdTech platform", tag: "100+ active learners" },
+  { img: IMG.scale, screenshot: "/projects/overlay-mittal.webp", name: "Nishoo Mittal", cat: "Financial services", tag: "MDRT Galaxy Member" },
+  { img: IMG.philosopher, screenshot: "/projects/overlay-care4brain.webp", name: "Care4Brain", cat: "Medical platform", tag: "+67% completions" },
+  { img: IMG.theater, screenshot: "/projects/overlay-dubbby.webp", name: "Dubbby", cat: "SaaS Platform", tag: "+54% trial signups" },
+  { img: IMG.scribe, screenshot: "/projects/overlay-blogport.webp", name: "BlogSquirrel", cat: "SaaS Platform", tag: "+40% retention" },
 ];
 function Work() {
   return (
@@ -331,8 +331,9 @@ function Work() {
               <a href={SITE.Work} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
                 <div className="neo-work-card" style={{ borderRadius: 20, overflow: "hidden", border: "1px solid #262626", background: "#111", transition: "transform .3s, border-color .3s" }}>
                   <div className="neo-halftone" style={{ position: "relative", aspectRatio: "4/5", overflow: "hidden" }}>
-                    <img src={w.img} alt={w.name} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                    <span style={{ position: "absolute", top: 14, left: 14, background: NYEL, color: INK, fontSize: 12, fontWeight: 700, padding: "5px 12px", borderRadius: 999, textTransform: "uppercase", letterSpacing: ".08em" }}>{w.tag}</span>
+                    <img src={w.img} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    <img src={w.screenshot} alt={w.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }} />
+                    <span style={{ position: "absolute", top: 14, left: 14, background: NYEL, color: INK, fontSize: 12, fontWeight: 700, padding: "5px 12px", borderRadius: 999, textTransform: "uppercase", letterSpacing: ".08em", zIndex: 10 }}>{w.tag}</span>
                   </div>
                   <div style={{ padding: "20px 20px 24px" }}>
                     <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".14em", color: "rgba(255,255,255,.45)" }}>{w.cat}</div>
