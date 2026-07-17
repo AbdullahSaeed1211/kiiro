@@ -309,7 +309,7 @@ function ProjectCard({ p, onOpen, big }) {
       <div style={{ borderRadius: 20, overflow: "hidden", border: "1px solid #262626", background: "#111", height: "100%", transition: "transform .3s, border-color .3s", transform: h ? "translateY(-5px)" : "none", borderColor: h ? "rgba(255,229,0,.5)" : "#262626" }}>
         <div className="neo-halftone" style={{ position: "relative", aspectRatio: big ? "16/9" : "4/3", overflow: "hidden" }}>
           <img src={p.cover} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform .5s", transform: h ? "scale(1.04)" : "none" }} />
-          <img src={p.screenshot} alt={p.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none", transition: "transform .5s", transform: h ? "scale(1.04)" : "none" }} />
+          <img src={p.screenshot} alt={p.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none", transition: "transform .5s", transform: h ? "scale(1.352)" : "scale(1.3)" }} />
           <span style={{ position: "absolute", top: 14, left: 14, background: NYEL, color: INK, fontSize: 12, fontWeight: 700, padding: "5px 12px", borderRadius: 999, textTransform: "uppercase", letterSpacing: ".08em", zIndex: 10 }}>{p.tag}</span>
         </div>
         <div style={{ padding: big ? "26px 28px 30px" : "20px 20px 24px" }}>
@@ -457,7 +457,7 @@ function CaseStudy({ p, onHome, onOpen }) {
           <a href={"#" + next.id} onClick={(e) => { e.preventDefault(); onOpen(next); }} style={{ textDecoration: "none", color: "inherit" }}>
             <div className="neo-halftone neo-nextcard" style={{ position: "relative", borderRadius: 20, overflow: "hidden", minHeight: 240, display: "flex", alignItems: "flex-end", border: "1px solid #262626" }}>
               <img src={next.cover} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-              <img src={next.screenshot} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }} />
+              <img src={next.screenshot} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none", transform: "scale(1.3)" }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.85))", zIndex: 5 }} />
               <div style={{ position: "relative", padding: "clamp(24px,4vw,40px)", zIndex: 10 }}>
                 <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".14em", color: "rgba(255,255,255,.6)" }}>{next.cat}</div>
