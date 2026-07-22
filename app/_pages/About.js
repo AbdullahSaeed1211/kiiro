@@ -7,7 +7,7 @@ const DISPLAY = "var(--neo-display)";
 const COND = "var(--neo-cond)";
 const CAL_LINK = "https://cal.com/abdullahsaeed/15min?user=abdullahsaeed";
 const SITE = { Home: "/", Services: "/services", Work: "/work", Journal: "/blog", Pricing: "/pricing", Contact: "/contact", Studio: "/about" };
-const NAVI = ["Services", "Work", "Journal", "Pricing", "Contact"];
+const NAVI = ["Services", "Work", "Journal", "Pricing", "Contact", "Studio"];
 const A = (n) => "/imagery/" + n;
 
 function useInView(th = 0.14) {

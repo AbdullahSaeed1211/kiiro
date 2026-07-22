@@ -11,7 +11,7 @@ const CAL_EVENT = "15min";
 const CAL_LINK = `https://cal.com/${CAL_USER}/${CAL_EVENT}?user=${CAL_USER}`;
 const CAL_SLUG = `${CAL_USER}/${CAL_EVENT}`;
 const SITE = { Home: "/", Services: "/services", Work: "/work", Journal: "/blog", Pricing: "/pricing", Contact: "/contact", Studio: "/about" };
-const NAVI = ["Services", "Work", "Journal", "Pricing", "Contact"];
+const NAVI = ["Services", "Work", "Journal", "Pricing", "Contact", "Studio"];
 const A = (n) => "/imagery/" + n;
 
 function useInView(th = 0.14) {

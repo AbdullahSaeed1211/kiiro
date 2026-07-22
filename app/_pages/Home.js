@@ -93,7 +93,7 @@ function Kicker({ children, on = "#000" }) {
 }
 
 /* ---------- nav ---------- */
-const NAV = ["Services", "Work", "Journal", "Pricing", "Contact"];
+const NAV = ["Services", "Work", "Journal", "Pricing", "Contact", "Studio"];
 function Nav() {
   return (
     <div style={{ position: "fixed", top: 18, left: 0, right: 0, zIndex: 60, display: "flex", justifyContent: "center", padding: "0 16px" }}>
