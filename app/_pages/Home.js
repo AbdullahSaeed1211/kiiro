@@ -356,7 +356,7 @@ const LOVE = [
   { q: "Direct, fast, no agency fluff. I spoke to the person actually building it the whole time.", n: "Nishoo M.", r: "MDRT, Financial Planner", i: "N" },
   { q: "Course completions jumped 67%. The redesign made the whole funnel finally make sense.", n: "Care4Brain", r: "EdTech", i: "C" },
   { q: "Looked like a $20k agency build for a fraction of it — delivered in under two weeks.", n: "Guidance Welfare", r: "Non-profit", i: "G" },
-  { q: "Worth every rupee. Our brand finally looks as serious as we are.", n: "Lotus Pro", r: "Consulting", i: "L" },
+  { q: "Worth every dollar. Our brand finally looks as serious as we are.", n: "Lotus Pro", r: "Consulting", i: "L" },
 ];
 function WallOfLove() {
   const [dot, setDot] = useState(0);
