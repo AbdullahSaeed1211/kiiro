@@ -29,14 +29,28 @@
     .neo-3 { grid-template-columns:1fr 1fr !important; }
     .neo-nav { display:none !important; }
     .neo-hero-h1 { font-size: clamp(3rem, 15vw, 6rem) !important; }
+    .neo-wall { column-count:2 !important; }
   }
   @media (max-width: 600px){
     .neo-3 { grid-template-columns:1fr !important; }
-    .neo-wall { column-count:1 !important; }
+    /* Phones: horizontal snap carousel instead of the masonry — the old
+       column-count:1 rule here was overridden by the (later) 900px rule
+       leaving 2 cramped columns on mobile. Carousel keeps a fixed height
+       instead of stacking 6 quotes vertically. */
+    .neo-wall {
+      display:flex !important;
+      overflow-x:auto !important;
+      scroll-snap-type:x mandatory !important;
+      column-count:auto !important;
+      column-gap:normal !important;
+      padding-bottom:16px;
+    }
+    .neo-wall::-webkit-scrollbar { display:none; }
+    .neo-wall > * { min-width:82% !important; scroll-snap-align:start; margin-bottom:18px; }
+    .neo-wall > * + * { margin-left:14px; }
+    .neo-wall-dots { display:flex !important; }
   }
-  @media (max-width: 900px){
-    .neo-wall { column-count:2 !important; }
-  }
+  .neo-wall-dots { display:none !important; }
   .neo-work-card:hover { transform: translateY(-4px); border-color: rgba(255,229,0,.5) !important; }
 
 /* ===== services ===== */

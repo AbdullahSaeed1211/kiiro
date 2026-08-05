@@ -359,6 +359,12 @@ const LOVE = [
   { q: "Worth every rupee. Our brand finally looks as serious as we are.", n: "Lotus Pro", r: "Consulting", i: "L" },
 ];
 function WallOfLove() {
+  const [dot, setDot] = useState(0);
+  const onWallScroll = (e) => {
+    const el = e.currentTarget;
+    const i = Array.from(el.children).findIndex((c) => c.offsetLeft + c.offsetWidth / 2 > el.scrollLeft + el.clientWidth / 2);
+    setDot(Math.max(0, i));
+  };
   return (
     <section style={{ background: PAPER, color: INK }}>
       <div style={{ maxWidth: 1160, margin: "0 auto", padding: "clamp(64px,9vw,120px) 28px" }}>
@@ -366,7 +372,7 @@ function WallOfLove() {
           <Kicker>Wall of love</Kicker>
           <h2 style={{ fontFamily: COND, fontWeight: 400, textTransform: "uppercase", fontSize: "clamp(2.2rem,5vw,4.4rem)", lineHeight: 0.92, margin: 0 }}>Clients who'd hire us again.</h2>
         </Reveal>
-        <div className="neo-wall" style={{ columnCount: 3, columnGap: 18, marginTop: 48 }}>
+        <div className="neo-wall" onScroll={onWallScroll} style={{ columnCount: 3, columnGap: 18, marginTop: 48 }}>
           {LOVE.map((t, i) => (
             <Reveal key={i} delay={(i % 3) * 0.06} style={{ breakInside: "avoid", marginBottom: 18 }}>
               <div style={{ background: "#fff", border: "1px solid rgba(0,0,0,.1)", borderRadius: 18, padding: 24 }}>
@@ -378,6 +384,11 @@ function WallOfLove() {
                 </div>
               </div>
             </Reveal>
+          ))}
+        </div>
+        <div className="neo-wall-dots" style={{ gap: 8, justifyContent: "center", marginTop: 18 }}>
+          {LOVE.map((t, i) => (
+            <span key={i} style={{ width: 7, height: 7, borderRadius: "50%", background: dot === i ? NYEL : "rgba(0,0,0,.18)", transition: "background .3s", display: "block" }} />
           ))}
         </div>
       </div>
