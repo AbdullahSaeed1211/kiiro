@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://withkiiro.com/sitemap.xml

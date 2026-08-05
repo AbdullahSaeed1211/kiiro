@@ -130,14 +130,20 @@ function About() {
       {/* stats band */}
       <section style={{ background: NYEL, color: INK }}>
         <div className="neo-3" style={{ maxWidth: 1100, margin: "0 auto", padding: "clamp(48px,6vw,80px) 24px", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
-          {STATS.map((s, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <div style={{ borderTop: "3px solid " + INK, paddingTop: 16 }}>
-                <div style={{ fontFamily: COND, fontSize: "clamp(3rem,6vw,5rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}><CountUp to={parseInt(s[0])} suffix={s[1]} /></div>
-                <div style={{ fontSize: 14, color: "rgba(0,0,0,.65)", marginTop: 8 }}>{s[2]}</div>
-              </div>
-            </Reveal>
-          ))}
+          {STATS.map((s, i) => {
+            const short = s[1].length <= 2; // "+" and "%" stay inline with the number
+            return (
+              <Reveal key={i} delay={i * 0.08}>
+                <div style={{ borderTop: "3px solid " + INK, paddingTop: 16 }}>
+                  <div style={{ fontFamily: COND, fontSize: "clamp(3rem,6vw,5rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}>
+                    {short ? <CountUp to={parseInt(s[0])} suffix={s[1]} /> : <CountUp to={parseInt(s[0])} />}
+                    {!short && <div style={{ fontSize: 15, letterSpacing: "0.04em", color: "rgba(0,0,0,.65)", marginTop: 8 }}>{s[1]}</div>}
+                  </div>
+                  <div style={{ fontSize: 14, color: "rgba(0,0,0,.65)", marginTop: 8 }}>{s[2]}</div>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 

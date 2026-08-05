@@ -1,0 +1,13 @@
+# Cloudflare Pages deployment config.
+# Build: pnpm build (writes static export to out/) — then:
+#   wrangler pages deploy out --project-name kiiro
+# Secrets (set once): RESEND_API_KEY (CONTACT_FROM_EMAIL / CONTACT_TO_EMAIL
+# have sensible defaults in functions/api/contact.js).
+
+# Runs against the abdullah.saeed1724@gmail.com account — set
+# CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17 for CLI commands
+# (Pages config doesn't accept account_id).
+name = "kiiro"
+compatibility_date = "2026-08-05"
+
+pages_build_output_dir = "out"

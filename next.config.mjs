@@ -10,6 +10,10 @@ const nextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // Full static export → `out/`, served from Cloudflare Pages. The contact
+  // form's POST /api/contact lives in functions/api/contact.js (Pages
+  // Function), since route handlers aren't supported in static exports.
+  output: "export",
 };
 
 export default nextConfig;
