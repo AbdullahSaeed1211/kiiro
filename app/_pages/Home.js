@@ -161,11 +161,11 @@ function Thesis() {
 
 /* ---------- product tour ---------- */
 const TOUR = [
-  { k: "Today", src: "/product/dashboard.webp", d: "Each person starts here: attendance, their plan for the day and the leads waiting on them." },
   { k: "Leads", src: "/product/leads-board.webp", d: "A board by stage with drag and drop, owners, sources and a first-response target." },
   { k: "Deals", src: "/product/deals-board.webp", d: "A won deal starts an onboarding project from a playbook, with tasks and due dates." },
   { k: "Clients", src: "/product/client.webp", d: "One page per client: contacts, deals, projects, tasks, files, email and billing." },
   { k: "Tasks", src: "/product/tasks-board.webp", d: "Table, board, calendar and timeline views, with subtasks and logged time." },
+  { k: "Task detail", src: "/product/task-detail.webp", d: "Responsible person, collaborators, watchers, due dates and the time logged against it." },
   { k: "Reports", src: "/product/figures.webp", d: "Open pipeline, revenue won per month, win rate and lead sources." },
 ];
 function Tour() {
