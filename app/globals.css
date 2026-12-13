@@ -180,3 +180,53 @@
 html, body { margin: 0; padding: 0; }
 body { background: #0A0A0A; color: #fff; font-family: var(--neo-body); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
+
+/* ===== product tour tabs ===== */
+.neo-tab { cursor: pointer; border-radius: 999px; padding: 10px 18px; font-family: var(--neo-body); font-weight: 700; font-size: 14px;
+  border: 1px solid rgba(0,0,0,.18); background: transparent; color: #0A0A0A;
+  transition: background-color .3s cubic-bezier(.2,.7,.2,1), color .3s, border-color .3s, transform .2s; }
+.neo-tab:hover { border-color: #0A0A0A; }
+.neo-tab:active { transform: scale(.96); }
+.neo-tab[data-active="true"] { background: #0A0A0A; border-color: #0A0A0A; color: #FFE500; }
+.neo-shot { opacity: 0; transform: translateY(14px) scale(.985); filter: blur(4px);
+  transition: opacity .5s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1), filter .5s; pointer-events: none; }
+.neo-shot[data-active="true"] { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+.neo-caption-in { animation: neoCaptionIn .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes neoCaptionIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .neo-shot, .neo-tab { transition: none; transform: none; filter: none; }
+  .neo-caption-in { animation: none; }
+}
+
+/* ===== buttons, choices and onboarding steps ===== */
+.neo-btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; border-radius: 999px; font-family: var(--neo-body); font-weight: 700;
+  background: #FFE500; color: #0A0A0A; border: 1px solid #FFE500; transition: background-color .25s, transform .25s, box-shadow .25s; }
+.neo-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,229,0,.35); }
+.neo-btn-dark { background: #0A0A0A; color: #fff; border-color: #333; }
+.neo-btn-dark:hover { background: #1c1c1c; box-shadow: none; }
+.neo-btn-ghost { background: transparent; color: #0A0A0A; border-color: rgba(0,0,0,.18); cursor: pointer; }
+.neo-btn-ghost:hover { background: rgba(0,0,0,.04); box-shadow: none; }
+.neo-btn:disabled { opacity: .6; cursor: progress; transform: none; }
+.neo-path { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+.neo-path:hover { transform: translateY(-4px); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+.neo-choice { cursor: pointer; text-align: left; border-radius: 12px; padding: 12px 14px; font-family: var(--neo-body); font-size: 14.5px; font-weight: 600;
+  background: #fff; color: #0A0A0A; border: 1px solid rgba(0,0,0,.16); transition: background-color .2s, color .2s, border-color .2s, transform .15s; }
+.neo-choice:hover { border-color: #0A0A0A; }
+.neo-choice:active { transform: scale(.97); }
+.neo-choice[data-active="true"] { background: #0A0A0A; color: #FFE500; border-color: #0A0A0A; }
+.neo-swatch { width: 40px; height: 40px; border-radius: 10px; cursor: pointer; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18); transition: transform .15s, box-shadow .2s; }
+.neo-swatch[data-active="true"] { box-shadow: 0 0 0 2px #0A0A0A; transform: scale(1.06); }
+.neo-step { width: 100%; display: grid; gap: 8px; text-align: left; background: none; border: none; padding: 0; font-family: var(--neo-body); color: #0A0A0A; cursor: pointer; }
+.neo-step:disabled { cursor: default; color: rgba(0,0,0,.4); }
+.neo-step-bar { display: block; height: 4px; border-radius: 4px; background: rgba(0,0,0,.12); position: relative; overflow: hidden; }
+.neo-step-bar::after { content: ""; position: absolute; inset: 0; background: #0A0A0A; transform-origin: left; transform: scaleX(0); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.neo-step[data-state="done"] .neo-step-bar::after, .neo-step[data-state="now"] .neo-step-bar::after { transform: scaleX(1); }
+.neo-step[data-state="now"] .neo-step-bar::after { background: #FFE500; box-shadow: inset 0 0 0 1px #0A0A0A; }
+.neo-step-in { animation: neoStepIn .45s cubic-bezier(.2,.7,.2,1); }
+.neo-step-back { animation: neoStepBack .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes neoStepIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes neoStepBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .neo-step-in, .neo-step-back { animation: none; }
+  .neo-btn, .neo-path, .neo-choice, .neo-swatch, .neo-step-bar::after { transition: none; }
+}

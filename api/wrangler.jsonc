@@ -1,0 +1,19 @@
+// Kiiro API: server-side processing for withkiiro.com (hosted workspace requests).
+// Runs on the abdullah.saeed1724@gmail.com account; deploy with CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17.
+// Secrets: RESEND_API_KEY (operator email), ADMIN_TOKEN (bearer token for /admin/*).
+{
+  "name": "kiiro-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "api.withkiiro.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kiiro-onboarding", "database_id": "83960c76-b1b5-42e3-be00-f88eb762371b", "migrations_dir": "migrations" }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://withkiiro.com,https://www.withkiiro.com,http://localhost:3000,http://localhost:8788",
+    "NOTIFY_FROM": "Kiiro <hello@resend.abdullahsaeed.me>",
+    "NOTIFY_TO": "abdullah.saeed1724@gmail.com"
+  }
+}

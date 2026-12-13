@@ -22,10 +22,34 @@ Never replace them with captures of a real workspace.
 | Path | Page |
 |---|---|
 | `/` | Product landing: tour, agents, MCP, features, self-hosting |
+| `/start` | Onboarding: a five-step hosted workspace request, or self-hosting steps |
 | `*` (not found) | 404 |
 
 The old studio routes (`/services`, `/work`, `/blog`, `/about`, `/pricing`,
 `/contact`, `/thank-you`) redirect to sections of `/` through `public/_redirects`.
+
+## API (`api/`)
+
+The site is a static frontend. Server-side work runs in a separate Hono Worker,
+`kiiro-api`, at `https://api.withkiiro.com`:
+
+| Route | Purpose |
+|---|---|
+| `POST /signup` | Validates a hosted workspace request from `/start`, stores it in the `kiiro-onboarding` D1 database and emails the operator the `pnpm tenant:new` and `tenant:provision` commands for it |
+| `GET /admin/signups` | Requests, newest first, with their provisioning commands (`Authorization: Bearer $ADMIN_TOKEN`) |
+| `PATCH /admin/signups/:id` | Sets `status` to `requested`, `provisioning`, `ready` or `declined` |
+
+Requests are saved before the email is sent, so a mail failure never loses one. Each address
+can have one open request, and each client can send five requests an hour.
+
+```bash
+cd api
+CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17 npx wrangler d1 migrations apply kiiro-onboarding --remote
+CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17 npx wrangler deploy
+```
+
+Secrets: `RESEND_API_KEY` (operator email) and `ADMIN_TOKEN`. The admin token is kept in the
+macOS Keychain (`security find-generic-password -s kiiro-api -a ADMIN_TOKEN -w`).
 
 ## Project layout
 
