@@ -20,6 +20,7 @@ const IMG = {
 
 const CRM_REPO = "https://github.com/AbdullahSaeed1211/kiiro-crm";
 const MCP_REPO = "https://github.com/AbdullahSaeed1211/ops-mcp";
+const APP_LOGIN = "https://app.withkiiro.com/login";
 const CAL_LINK = "https://cal.com/abdullahsaeed/15min?user=abdullahsaeed";
 
 const H2 = { fontFamily: COND, fontWeight: 400, textTransform: "uppercase", lineHeight: 0.92, letterSpacing: "-0.01em", margin: 0 };
@@ -89,7 +90,10 @@ function Nav() {
         <nav className="neo-nav" style={{ display: "flex", gap: 4 }}>
           {NAV.map(([n, href]) => <a key={n} href={href} style={{ padding: "8px 14px", fontSize: 14, fontWeight: 500, color: "rgba(255,255,255,.72)", textDecoration: "none" }}>{n}</a>)}
         </nav>
-        <NeoBtn href={CRM_REPO} external>GitHub ↗</NeoBtn>
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <a className="neo-nav" href={CRM_REPO} target="_blank" rel="noopener noreferrer" style={{ padding: "8px 14px", fontSize: 14, fontWeight: 500, color: "rgba(255,255,255,.72)", textDecoration: "none" }}>GitHub ↗</a>
+          <NeoBtn href={APP_LOGIN}>Sign in</NeoBtn>
+        </div>
       </div>
     </div>
   );
@@ -108,7 +112,7 @@ function Hero() {
           </div>
         </Reveal>
         <Reveal delay={0.08}>
-          <h1 className="neo-hero-h1" style={{ fontFamily: COND, fontWeight: 400, fontSize: "clamp(3rem, 8.4vw, 7.4rem)", lineHeight: 0.86, letterSpacing: "-0.01em", textTransform: "uppercase", margin: 0, color: "#fff" }}>
+          <h1 className="neo-hero-h1" style={{ fontFamily: COND, fontWeight: 400, fontSize: "clamp(2.6rem, 5.6vw, 5rem)", lineHeight: 0.9, letterSpacing: "-0.01em", textTransform: "uppercase", margin: 0, color: "#fff" }}>
             Your team and<br />your <span style={{ color: NYEL }}>agents</span>,<br />one CRM
           </h1>
         </Reveal>
@@ -119,8 +123,8 @@ function Hero() {
         </Reveal>
         <Reveal delay={0.24}>
           <div style={{ display: "flex", gap: 12, marginTop: 34, flexWrap: "wrap" }}>
-            <NeoBtn big href={CRM_REPO} external>View the CRM on GitHub →</NeoBtn>
-            <NeoBtn big dark href="#mcp">Connect an agent</NeoBtn>
+            <NeoBtn big href={APP_LOGIN}>Sign in to Kiiro →</NeoBtn>
+            <NeoBtn big dark href={CRM_REPO} external>View on GitHub</NeoBtn>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 22px", marginTop: 22, color: "rgba(255,255,255,.65)", fontSize: 14 }}>
             <span>MIT licence</span><span>·</span><span>Cloudflare Workers, D1, R2</span><span>·</span><span>OAuth 2.1 for MCP clients</span>
@@ -165,7 +169,6 @@ const TOUR = [
   { k: "Deals", src: "/product/deals-board.webp", d: "A won deal starts an onboarding project from a playbook, with tasks and due dates." },
   { k: "Clients", src: "/product/client.webp", d: "One page per client: contacts, deals, projects, tasks, files, email and billing." },
   { k: "Tasks", src: "/product/tasks-board.webp", d: "Table, board, calendar and timeline views, with subtasks and logged time." },
-  { k: "Task detail", src: "/product/task-detail.webp", d: "Responsible person, collaborators, watchers, due dates and the time logged against it." },
   { k: "Reports", src: "/product/figures.webp", d: "Open pipeline, revenue won per month, win rate and lead sources." },
 ];
 function Tour() {
@@ -403,7 +406,7 @@ function Footer() {
             <p style={{ color: "rgba(255,255,255,.6)", fontSize: 14, maxWidth: 300, lineHeight: 1.6, margin: 0 }}>An open-source CRM where people and AI agents share the work.</p>
             <a href="mailto:hello@withkiiro.com" style={{ display: "inline-block", marginTop: 16, color: NYEL, fontWeight: 700, textDecoration: "none" }}>hello@withkiiro.com</a>
           </div>
-          {[["Product", [["Tour", "#product"], ["Agents", "#agents"], ["MCP", "#mcp"], ["Features", "#features"]]], ["Source", [["Kiiro CRM", CRM_REPO], ["MCP gateway", MCP_REPO], ["Book a walkthrough", CAL_LINK]]]].map(([h, ls]) => (
+          {[["Product", [["Tour", "#product"], ["Agents", "#agents"], ["MCP", "#mcp"], ["Features", "#features"]]], ["Source", [["Sign in", APP_LOGIN], ["Kiiro CRM", CRM_REPO], ["MCP gateway", MCP_REPO], ["Book a walkthrough", CAL_LINK]]]].map(([h, ls]) => (
             <div key={h}>
               <div style={{ textTransform: "uppercase", letterSpacing: ".14em", fontSize: 12, color: "rgba(255,255,255,.5)", marginBottom: 14, fontWeight: 700 }}>{h}</div>
               <nav style={{ display: "grid", gap: 10 }}>{ls.map(([l, href]) => <a key={l} href={href} style={{ color: "rgba(255,255,255,.75)", fontSize: 14, textDecoration: "none" }}>{l}</a>)}</nav>
