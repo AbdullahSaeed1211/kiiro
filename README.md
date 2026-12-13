@@ -37,7 +37,10 @@ The site is a static frontend. Server-side work runs in a separate Hono Worker,
 |---|---|
 | `POST /signup` | Validates a hosted workspace request from `/start`, stores it in the `kiiro-onboarding` D1 database and emails the operator the `pnpm tenant:new` and `tenant:provision` commands for it |
 | `GET /admin/signups` | Requests, newest first, with their provisioning commands (`Authorization: Bearer $ADMIN_TOKEN`) |
-| `PATCH /admin/signups/:id` | Sets `status` to `requested`, `provisioning`, `ready` or `declined` |
+| `PATCH /admin/signups/:id` | Declines a request or reopens it (`requested`, `declined`) |
+| `POST /admin/signups/:id/provision` | Approves a request and starts the provisioning saga |
+| `GET /admin/signups/:id/saga` | The saga's event log and the Workflow instance status, including the rollback outcome |
+| `POST /internal/provision-callback` | The provisioning runner's result, signed with `PROVISION_CALLBACK_SECRET` |
 
 Requests are saved before the email is sent, so a mail failure never loses one. Each address
 can have one open request, and each client can send five requests an hour.
@@ -47,6 +50,29 @@ cd api
 CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17 npx wrangler d1 migrations apply kiiro-onboarding --remote
 CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17 npx wrangler deploy
 ```
+
+### Provisioning saga
+
+`ProvisionWorkspace` (a Cloudflare Workflow) turns an approved request into a workspace. An operator
+approves each request; the public form never starts one, so nobody can make the account create paid
+resources.
+
+| Step | Forward | Compensation |
+|---|---|---|
+| Claim request | `requested` → `provisioning`, one conditional update, so only one instance wins | Mark `failed`, only if this instance holds the claim |
+| Create database | D1 `ops-<slug>`, reused if it exists | Delete it |
+| Create bucket | R2 `ops-<slug>`, reused if it exists | Delete it |
+| Start runner | Dispatch `provision-workspace` in the private tenants repository (migrate, deploy, seed, brand colour) | Delete the Worker `ops-<slug>` |
+| Wait for runner | Signed callback, 45-minute timeout | — |
+| **Pivot** | The workspace is seeded and may hold data | Rollback is disabled from here |
+| Email owner invitation, mark ready | Retried | On final failure: `needs_attention`, never rollback |
+
+Before the pivot, any failure fails the instance and Workflows runs the compensations newest first.
+After it, steps only retry forward. The `saga_events` table records every forward step and compensation.
+
+`PROVISIONER` is `dry-run` until `CF_API_TOKEN`, `GITHUB_TOKEN` and `PROVISION_CALLBACK_SECRET` are set;
+dry runs touch no Cloudflare or GitHub resource and accept `{"failAt": "create-bucket" | "runner" | "after-pivot"}`
+to rehearse each failure path.
 
 MCP: the gateway for hosted workspaces is the `kiiro-mcp` Worker at `https://mcp.withkiiro.com/t/<slug>/mcp`, deployed from the ops-mcp repository with `wrangler.kiiro.jsonc`.
 

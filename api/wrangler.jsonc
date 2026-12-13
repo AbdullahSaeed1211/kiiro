@@ -1,6 +1,7 @@
 // Kiiro API: server-side processing for withkiiro.com (hosted workspace requests).
 // Runs on the abdullah.saeed1724@gmail.com account; deploy with CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17.
-// Secrets: RESEND_API_KEY (operator email), ADMIN_TOKEN (bearer token for /admin/*).
+// Secrets: RESEND_API_KEY, ADMIN_TOKEN (bearer for /admin/*), and for live provisioning
+// CF_API_TOKEN, GITHUB_TOKEN and PROVISION_CALLBACK_SECRET.
 {
   "name": "kiiro-api",
   "main": "src/index.ts",
@@ -11,7 +12,13 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "kiiro-onboarding", "database_id": "83960c76-b1b5-42e3-be00-f88eb762371b", "migrations_dir": "migrations" }
   ],
+  "workflows": [{ "name": "provision-workspace", "binding": "PROVISION", "class_name": "ProvisionWorkspace" }],
   "vars": {
+    // dry-run: the saga runs every step and compensation without touching Cloudflare or GitHub.
+    // live: needs CF_API_TOKEN, GITHUB_TOKEN and PROVISION_CALLBACK_SECRET secrets.
+    "PROVISIONER": "dry-run",
+    "CF_ACCOUNT_ID": "0985a5ca21b999db071e5690e835bf17",
+    "GITHUB_REPO": "AbdullahSaeed1211/kiiro-crm-tenants",
     "ALLOWED_ORIGINS": "https://withkiiro.com,https://www.withkiiro.com,http://localhost:3000,http://localhost:8788",
     "NOTIFY_FROM": "Kiiro <hello@resend.abdullahsaeed.me>",
     "NOTIFY_TO": "abdullah.saeed1724@gmail.com"

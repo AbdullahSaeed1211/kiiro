@@ -2,9 +2,16 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { parseSignup, provisionCommands } from './signup'
 import { notifyOperator } from './notify'
+import { verifySignature } from './provision/runner'
+import type { ProvisionParams } from './provision/workflow'
+
+export { ProvisionWorkspace } from './provision/workflow'
 
 type Bindings = {
   DB: D1Database
+  PROVISION: Workflow<ProvisionParams>
+  PROVISIONER: string
+  PROVISION_CALLBACK_SECRET?: string
   RESEND_API_KEY?: string
   ADMIN_TOKEN?: string
   NOTIFY_FROM: string
@@ -102,9 +109,50 @@ app.get('/admin/signups', async (c) => {
 app.patch('/admin/signups/:id', async (c) => {
   const body = await c.req.json<{ status?: string }>().catch(() => ({}))
   const status = (body as { status?: string }).status
-  if (!status || !['requested', 'provisioning', 'ready', 'declined'].includes(status)) return c.json({ ok: false, error: 'status must be requested, provisioning, ready or declined' }, 400)
+  // Provisioning statuses belong to the saga; an operator can only decline or reopen a request.
+  if (!status || !['requested', 'declined'].includes(status)) return c.json({ ok: false, error: 'status must be requested or declined; use /provision to start a workspace' }, 400)
   const result = await c.env.DB.prepare('UPDATE signups SET status = ? WHERE id = ?').bind(status, c.req.param('id')).run()
   return result.meta.changes ? c.json({ ok: true }) : c.json({ ok: false, error: 'not found' }, 404)
+})
+
+/** Starts the provisioning saga for a request. An operator approves each workspace; the public form never does. */
+app.post('/admin/signups/:id/provision', async (c) => {
+  const id = c.req.param('id')
+  const body = await c.req.json<{ failAt?: ProvisionParams['failAt'] }>().catch(() => ({} as { failAt?: ProvisionParams['failAt'] }))
+  const row = await c.env.DB.prepare('SELECT status FROM signups WHERE id = ?').bind(id).first<{ status: string }>()
+  if (!row) return c.json({ ok: false, error: 'not found' }, 404)
+  if (row.status !== 'requested') return c.json({ ok: false, error: `request is ${row.status}` }, 409)
+  if (body.failAt && c.env.PROVISIONER === 'live') return c.json({ ok: false, error: 'rehearsals run only in dry-run mode' }, 400)
+  const instance = await c.env.PROVISION.create({ params: { signupId: id, ...(body.failAt ? { failAt: body.failAt } : {}) } })
+  return c.json({ ok: true, instanceId: instance.id, mode: c.env.PROVISIONER })
+})
+
+/** The saga's event log and the Workflow instance's own status, including the rollback outcome. */
+app.get('/admin/signups/:id/saga', async (c) => {
+  const id = c.req.param('id')
+  const row = await c.env.DB.prepare('SELECT status, workflow_id FROM signups WHERE id = ?').bind(id).first<{ status: string; workflow_id: string | null }>()
+  if (!row) return c.json({ ok: false, error: 'not found' }, 404)
+  const events = await c.env.DB.prepare('SELECT at, step, kind, detail FROM saga_events WHERE signup_id = ? ORDER BY id').bind(id).all()
+  const instance = row.workflow_id ? await (await c.env.PROVISION.get(row.workflow_id)).status().catch(() => null) : null
+  return c.json({ ok: true, status: row.status, instance, events: events.results })
+})
+
+/** The provisioning runner reports back here. The body is signed with PROVISION_CALLBACK_SECRET. */
+app.post('/internal/provision-callback', async (c) => {
+  if (!c.env.PROVISION_CALLBACK_SECRET) return c.json({ ok: false, error: 'not configured' }, 503)
+  const raw = await c.req.text()
+  const signature = c.req.header('X-Kiiro-Signature') ?? ''
+  if (!(await verifySignature(c.env.PROVISION_CALLBACK_SECRET, raw, signature))) return c.json({ ok: false, error: 'bad signature' }, 401)
+  const body = JSON.parse(raw) as { instanceId?: string; ok?: boolean; error?: string; invitationUrl?: string }
+  if (!body.instanceId) return c.json({ ok: false, error: 'instanceId is required' }, 400)
+  try {
+    const instance = await c.env.PROVISION.get(body.instanceId)
+    await instance.sendEvent({ type: 'provisioned', payload: { ok: body.ok === true, error: body.error, invitationUrl: body.invitationUrl } })
+  } catch {
+    // Unknown, finished or failed instances cannot take the event; the runner should not retry.
+    return c.json({ ok: false, error: 'no running provisioning instance with that id' }, 404)
+  }
+  return c.json({ ok: true })
 })
 
 app.notFound((c) => c.json({ ok: false, error: 'not found' }, 404))
