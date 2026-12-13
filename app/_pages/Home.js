@@ -131,7 +131,7 @@ function Hero() {
           </div>
         </Reveal>
         <Reveal delay={0.32} style={{ marginTop: 64 }}>
-          <Shot eager src="/product/dashboard.webp" alt="Kiiro's Today screen: attendance, a personal plan and leads that need a follow-up" />
+          <Shot eager src="/product/dashboard.webp?v=2" alt="Kiiro's Today screen: attendance, a personal plan and leads that need a follow-up" />
         </Reveal>
       </div>
       <div style={{ height: 80 }} />
@@ -165,11 +165,11 @@ function Thesis() {
 
 /* ---------- product tour ---------- */
 const TOUR = [
-  { k: "Leads", src: "/product/leads-board.webp", d: "A board by stage with drag and drop, owners, sources and a first-response target." },
-  { k: "Deals", src: "/product/deals-board.webp", d: "A won deal starts an onboarding project from a playbook, with tasks and due dates." },
-  { k: "Clients", src: "/product/client.webp", d: "One page per client: contacts, deals, projects, tasks, files, email and billing." },
-  { k: "Tasks", src: "/product/tasks-board.webp", d: "Table, board, calendar and timeline views, with subtasks and logged time." },
-  { k: "Reports", src: "/product/figures.webp", d: "Open pipeline, revenue won per month, win rate and lead sources." },
+  { k: "Leads", src: "/product/leads-board.webp?v=2", d: "A board by stage with drag and drop, owners, sources and a first-response target." },
+  { k: "Deals", src: "/product/deals-board.webp?v=2", d: "A won deal starts an onboarding project from a playbook, with tasks and due dates." },
+  { k: "Clients", src: "/product/client.webp?v=2", d: "One page per client: contacts, deals, projects, tasks, files, email and billing." },
+  { k: "Tasks", src: "/product/tasks-board.webp?v=2", d: "Table, board, calendar and timeline views, with subtasks and logged time." },
+  { k: "Reports", src: "/product/figures.webp?v=2", d: "Open pipeline, revenue won per month, win rate and lead sources." },
 ];
 function Tour() {
   const [i, setI] = useState(0);
@@ -296,7 +296,7 @@ function Mcp() {
             <p style={{ margin: "6px 0 0", fontSize: 13, color: "rgba(0,0,0,.5)" }}>Every tool result reports how many CRM calls it made and how long it took.</p>
           </div>
           <div style={{ display: "flex", gap: 16, marginTop: 22, justifyContent: "center" }}>
-            {["/product/mobile-dashboard.webp", "/product/mobile-leads.webp"].map((src, n) => (
+            {["/product/mobile-dashboard.webp?v=2", "/product/mobile-leads.webp?v=2"].map((src, n) => (
               <img key={src} src={src} alt={n ? "Leads on a phone" : "Today on a phone"} width={1170} height={1992} loading="lazy"
                 style={{ width: "42%", height: "auto", borderRadius: 22, border: "6px solid " + INK, boxShadow: "0 20px 50px rgba(0,0,0,.25)" }} />
             ))}
