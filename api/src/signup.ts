@@ -65,5 +65,6 @@ export function provisionCommands(f: Signup): string {
     ].join(' \\\n  '),
     `OPS_ALLOW_LIVE=1 pnpm tenant:provision ${f.subdomain} --execute`,
     `# after seeding: set brand_primary_hex to ${f.color.toUpperCase()}`,
+    `# MCP: add "${f.subdomain}" to TENANTS and a CRM_${f.subdomain.toUpperCase().replaceAll('-', '_')} binding in ops-mcp/wrangler.kiiro.jsonc, then redeploy kiiro-mcp`,
   ].join('\n')
 }

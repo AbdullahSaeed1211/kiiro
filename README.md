@@ -48,6 +48,8 @@ CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17 npx wrangler d1 migration
 CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17 npx wrangler deploy
 ```
 
+MCP: the gateway for hosted workspaces is the `kiiro-mcp` Worker at `https://mcp.withkiiro.com/t/<slug>/mcp`, deployed from the ops-mcp repository with `wrangler.kiiro.jsonc`.
+
 Secrets: `RESEND_API_KEY` (operator email) and `ADMIN_TOKEN`. The admin token is kept in the
 macOS Keychain (`security find-generic-password -s kiiro-api -a ADMIN_TOKEN -w`).
 

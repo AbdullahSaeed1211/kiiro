@@ -288,7 +288,7 @@ function Mcp() {
           </p>
           <div style={{ marginTop: 28, borderRadius: 16, background: INK, color: "#fff", padding: "18px 20px", fontFamily: MONO, fontSize: 13.5, lineHeight: 1.7, overflowX: "auto" }}>
             <div style={{ color: "rgba(255,255,255,.45)" }}># add to Claude, Codex or any MCP client</div>
-            <div>https://mcp.<span style={{ color: NYEL }}>your-domain</span>/t/<span style={{ color: NYEL }}>workspace</span>/mcp</div>
+            <div>https://mcp.withkiiro.com/t/<span style={{ color: NYEL }}>your-workspace</span>/mcp</div>
             <div style={{ color: "rgba(255,255,255,.45)", marginTop: 8 }}># sign in once with OAuth 2.1 + PKCE. Pick tools with ?profile=agent</div>
           </div>
           <div style={{ marginTop: 26, display: "grid", gap: 0 }}>

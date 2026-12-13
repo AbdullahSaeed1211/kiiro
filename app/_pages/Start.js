@@ -338,7 +338,7 @@ export default function Start() {
           {[["Open your invitation", "Choose a password. The link works once."],
             ["Finish the setup wizard", `Confirm ${business} and your pipelines appear.`],
             [teammates.length ? `Invite ${teammates.length === 1 ? "your teammate" : `your ${teammates.length} teammates`}` : "Invite your team", "From Settings → Members."],
-            ...(f.agents ? [["Connect your agent", `Your MCP address comes with the invitation. Add it to ${f.clients[0] || "your MCP client"} and sign in once.`]] : [])].map(([h, d], n) => (
+            ...(f.agents ? [["Connect your agent", `Add mcp.withkiiro.com/t/${f.subdomain}/mcp to ${f.clients[0] || "your MCP client"} and sign in once.`]] : [])].map(([h, d], n) => (
             <li key={h} style={{ display: "grid", gridTemplateColumns: "36px 1fr", gap: 10, padding: "13px 0", borderTop: "1px solid rgba(0,0,0,.1)" }}>
               <span style={{ fontFamily: COND, fontSize: 19 }}>{String(n + 1).padStart(2, "0")}</span>
               <span><strong style={{ fontSize: 15 }}>{h}</strong><span style={{ display: "block", color: "rgba(0,0,0,.6)", fontSize: 14, marginTop: 3 }}>{d}</span></span>
