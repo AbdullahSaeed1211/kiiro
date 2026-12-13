@@ -4,15 +4,15 @@ import { anton, boldonse, interTight } from "./fonts";
 export const metadata = {
   metadataBase: new URL("https://withkiiro.com"),
   title: {
-    default: "Kiiro — Websites, sculpted to sell",
+    default: "Kiiro — The open-source CRM your AI agents can work in",
     template: "%s",
   },
   description:
-    "Kiiro builds conversion-first websites with the craft of a studio and the speed of a freelancer. One flat fee. Brand, ads, and business setup under one roof.",
+    "Kiiro is an open-source CRM and project workspace for service teams, with a built-in MCP gateway for AI agents.",
   openGraph: {
     type: "website",
     siteName: "Kiiro",
-    images: ["/imagery/neo-classical-field.webp"],
+    images: ["/product/dashboard.webp"],
   },
   icons: {
     icon: [

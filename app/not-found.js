@@ -14,13 +14,13 @@ export default function NotFound() {
           <p>The page you're after moved, changed, or never existed. Let's get you back to something that converts.</p>
           <div className="btns">
             <a className="btn btn-y" href="/">Back to home →</a>
-            <a className="btn btn-o" href="https://cal.com/abdullahsaeed/15min?user=abdullahsaeed">Book a call</a>
+            <a className="btn btn-o" href="https://github.com/AbdullahSaeed1211/kiiro-crm">GitHub</a>
           </div>
           <div className="links">
-            <a href="/services">Services</a>
-            <a href="/work">Work</a>
-            <a href="/blog">Journal</a>
-            <a href="/contact">Contact</a>
+            <a href="/#product">Product</a>
+            <a href="/#agents">Agents</a>
+            <a href="/#mcp">MCP</a>
+            <a href="/#self-host">Self-host</a>
           </div>
         </div>
       </div>

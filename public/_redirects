@@ -1,0 +1,10 @@
+/services /#features 301
+/services/* /#features 301
+/work /#product 301
+/work/* /#product 301
+/blog / 301
+/blog/* / 301
+/about / 301
+/pricing /#self-host 301
+/contact /#self-host 301
+/thank-you / 301

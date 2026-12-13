@@ -1,7 +1,8 @@
 import Home from "./_pages/Home";
 export const metadata = {
-  title: "Kiiro — Websites, sculpted to sell | withkiiro.com",
-  description: "Kiiro builds conversion-first websites with the craft of a studio and the speed of a freelancer. One flat fee. Brand, ads, and business setup under one roof.",
+  title: "Kiiro — The open-source CRM your AI agents can work in",
+  description: "Kiiro is an open-source CRM and project workspace for service teams, with a built-in MCP gateway. AI agents claim tasks, follow your procedures and hand work back for review.",
+  alternates: { canonical: "https://withkiiro.com/" },
 };
 export default function Page() {
   return <Home />;

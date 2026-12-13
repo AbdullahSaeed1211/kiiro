@@ -26,13 +26,10 @@ CLOUDFLARE_ACCOUNT_ID=0985a5ca21b999db071e5690e835bf17 wrangler pages ...
 
 - Next.js 16 with `output: "export"` in `next.config.mjs` → builds to `out/`
   (fully static; every route prerenders).
-- The contact form endpoint `POST /api/contact` is a **Cloudflare Pages
-  Function** at `functions/api/contact.js` — NOT a Next route handler (route
-  handlers are unsupported in static export; `app/api/contact/route.js` was
-  deleted). It calls the Resend REST API directly with `fetch` (no SDK, no
-  `nodejs_compat` flag needed).
-- Frontend calls `fetch("/api/contact")` unchanged — Pages Functions serve the
-  same path as the old route handler.
+- There is no server-side code. The studio contact form and its Pages Function
+  (`functions/api/contact.js`) were removed when the site became the Kiiro CRM
+  product page. The Resend secrets below are still set on the project but unused.
+- Old studio URLs redirect through `public/_redirects`.
 
 ## Deploy workflow
 
@@ -68,7 +65,7 @@ email addresses if they're ever removed.)
 - `wrangler.toml` — `name = "kiiro"`, `pages_build_output_dir = "out"`.
   ⚠️ Pages config does **not** accept `account_id` (wrangler rejects the file);
   the account is passed via env var instead (see above).
-- `functions/api/contact.js` — the only server-side code.
+- `public/_redirects` — old studio URLs to sections of `/`.
 - `public/sitemap.xml`, `public/robots.txt` — SEO; sitemap uses
   `https://withkiiro.com/...` URLs.
 
